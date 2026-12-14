@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NutriAI - Nutrition Assistant</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8f2;
+    margin: 0;
+}
+
+header {
+    background-color: #16804a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background-color: #105c36;
+    text-align: center;
+    padding: 15px;
+}
+
+nav button {
+    background-color: white;
+    color: green;
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+section {
+    display: none;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #cccccc;
+}
+
+h2 {
+    color: #16804a;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+}
+
+label {
+    font-weight: bold;
+}
+
+.btn {
+    background: #16804a;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.meal {
+    background: #e8f5e9;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #16804a;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>NutriAI</h1>
+<p>AI Personalized Nutrition Assistant</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('profile')">Profile</button>
+<button onclick="showPage('recommendations')">Meal Plan</button>
+<button onclick="showPage('feedback')">Feedback</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card">
+<h2>Welcome to NutriAI</h2>
+<p>Your personalized nutrition and healthy meal planning assistant.</p>
+<p>Get meal suggestions based on your diet, fitness goals and budget.</p>
+<button class="btn" onclick="showPage('profile')">Get Started</button>
+</div>
+
+<div class="card">
+<h2>Features</h2>
+<p>Personalized Meal Recommendations</p>
+<p>Healthy Breakfast, Lunch and Dinner</p>
+<p>Calorie and Protein Information</p>
+<p>Diet Preferences and Budget Selection</p>
+<p>Meal Feedback System</p>
+</div>
+</section>
+
+<section id="profile">
+<div class="card">
+
+<h2>Create Your Profile</h2>
+
+<form id="profileForm">
+
+<label>Full Name</label>
+<input type="text" id="name" required>
+
+<label>Age</label>
+<input type="number" id="age" min="1" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Height (cm)</label>
+<input type="number" id="height" min="1" required>
+
+<label>Weight (kg)</label>
+<input type="number" id="weight" min="1" required>
+
+<label>Activity Level</label>
+<select id="activity" required>
+<option value="">Select Activity</option>
+<option>Sedentary</option>
+<option>Lightly Active</option>
+<option>Moderately Active</option>
+<option>Very Active</option>
+</select>
+
+<label>Fitness Goal</label>
+<select id="goal" required>
+<option value="">Select Goal</option>
+<option value="loss">Weight Loss</option>
+<option value="gain">Muscle Gain</option>
+<option value="maintain">Maintain Weight</option>
+</select>
+
+<label>Diet Preference</label>
+<select id="diet" required>
+<option value="">Select Diet</option>
+<option value="veg">Vegetarian</option>
+<option value="nonveg">Non-Vegetarian</option>
+<option value="vegan">Vegan</option>
+</select>
+
+<label>Daily Food Budget (Rs.)</label>
+<input type="number" id="budget" min="1" required>
+
+<button type="submit" class="btn">
+Generate My Meal Plan
+</button>
+
+</form>
+</div>
+</section>
+
+<section id="recommendations">
+
+<h2>Your Personalized Meal Plan</h2>
+
+<div class="card">
+<p id="welcomeMessage">Please create your profile first.</p>
+<div id="mealResults"></div>
+</div>
+
+<button class="btn" onclick="showPage('feedback')">
+Give Feedback
+</button>
+
+</section>
+
+<section id="feedback">
+<div class="card">
+
+<h2>Meal Feedback</h2>
+
+<form id="feedbackForm">
+
+<label>Select Meal</label>
+<select id="mealName" required>
+<option value="">Select Meal</option>
+<option>Vegetable Idli</option>
+<option>Oats</option>
+<option>Paneer Rice</option>
+<option>Grilled Chicken</option>
+<option>Dal Rice</option>
+<option>Vegetable Salad</option>
+</select>
+
+<label>Rating</label>
+<select id="rating" required>
+<option value="">Select Rating</option>
+<option value="5">5 - Excellent</option>
+<option value="4">4 - Good</option>
+<option value="3">3 - Average</option>
+<option value="2">2 - Poor</option>
+<option value="1">1 - Very Poor</option>
+</select>
+
+<label>Comments</label>
+<textarea id="comments" rows="4"></textarea>
+
+<button type="submit" class="btn">
+Submit Feedback
+</button>
+
+</form>
+
+<p id="feedbackResult"></p>
+
+</div>
+</section>
+
+<footer>
+<p>NutriAI Mini Project - Personalized Nutrition Assistant</p>
+</footer>
+
+<script>
+
+function showPage(pageId) {
+    var pages = document.querySelectorAll("section");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+var mealData = [
+    {
+        name: "Vegetable Idli",
+        type: "Breakfast",
+        diet: "vegan",
+        calories: 250,
+        protein: 8,
+        cost: 45
+    },
+    {
+        name: "Oats",
+        type: "Breakfast",
+        diet: "veg",
+        calories: 300,
+        protein: 12,
+        cost: 55
+    },
+    {
+        name: "Paneer Rice",
+        type: "Lunch",
+        diet: "veg",
+        calories: 500,
+        protein: 22,
+        cost: 110
+    },
+    {
+        name: "Grilled Chicken",
+        type: "Lunch",
+        diet: "nonveg",
+        calories: 450,
+        protein: 38,
+        cost: 140
+    },
+    {
+        name: "Vegetable Salad",
+        type: "Dinner",
+        diet: "vegan",
+        calories: 180,
+        protein: 6,
+        cost: 60
+    },
+    {
+        name: "Dal Rice",
+        type: "Dinner",
+        diet: "vegan",
+        calories: 420,
+        protein: 16,
+        cost: 80
+    }
+];
+
+document.getElementById("profileForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        var name = document.getElementById("name").value;
+        var goal = document.getElementById("goal").value;
+        var diet = document.getElementById("diet").value;
+        var budget = Number(document.getElementById("budget").value);
+
+        var profile = {
+            name: name,
+            goal: goal,
+            diet: diet,
+            budget: budget
+        };
+
+        localStorage.setItem("nutriaiProfile", JSON.stringify(profile));
+
+        generateMeals(profile);
+
+        showPage("recommendations");
+    }
+);
+
+function generateMeals(profile) {
+
+    var result = document.getElementById("mealResults");
+
+    result.innerHTML = "";
+
+    document.getElementById("welcomeMessage").textContent =
+        "Hello " + profile.name + "! Here is your suggested meal plan.";
+
+    var filteredMeals = mealData.filter(function(meal) {
+
+        if (profile.diet === "vegan") {
+            return meal.diet === "vegan";
+        }
+
+        if (profile.diet === "veg") {
+            return meal.diet === "veg" || meal.diet === "vegan";
+        }
+
+        return true;
+    });
+
+    var selectedMeals = [];
+    var remainingBudget = profile.budget;
+
+    ["Breakfast", "Lunch", "Dinner"].forEach(function(type) {
+
+        var options = filteredMeals.filter(function(meal) {
+            return meal.type === type && meal.cost <= remainingBudget;
+        });
+
+        if (profile.goal === "gain") {
+            options.sort(function(a, b) {
+                return b.protein - a.protein;
+            });
+        } else if (profile.goal === "loss") {
+            options.sort(function(a, b) {
+                return a.calories - b.calories;
+            });
+        } else {
+            options.sort(function(a, b) {
+                return a.cost - b.cost;
+            });
+        }
+
+        if (options.length > 0) {
+            selectedMeals.push(options[0]);
+            remainingBudget -= options[0].cost;
+        }
+    });
+
+    if (selectedMeals.length === 0) {
+        result.innerHTML =
+            "<p>No meals found within your budget. Try increasing it.</p>";
+        return;
+    }
+
+    var totalCost = 0;
+    var totalCalories = 0;
+
+    selectedMeals.forEach(function(meal) {
+
+        totalCost += meal.cost;
+        totalCalories += meal.calories;
+
+        var div = document.createElement("div");
+        div.className = "meal";
+
+        var heading = document.createElement("h3");
+        heading.textContent = meal.type + ": " + meal.name;
+
+        var nutrition = document.createElement("p");
+        nutrition.textContent =
+            "Calories: " + meal.calories +
+            " kcal | Protein: " + meal.protein +
+            " g | Cost: Rs. " + meal.cost;
+
+        div.appendChild(heading);
+        div.appendChild(nutrition);
+        result.appendChild(div);
+    });
+
+    var total = document.createElement("p");
+    total.textContent =
+        "Total Calories: " + totalCalories +
+        " kcal | Total Cost: Rs. " + totalCost;
+
+    result.appendChild(total);
+}
+
+document.getElementById("feedbackForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        var meal = document.getElementById("mealName").value;
+        var rating = document.getElementById("rating").value;
+        var comments = document.getElementById("comments").value;
+
+        var feedback = {
+            meal: meal,
+            rating: rating,
+            comments: comments
+        };
+
+        var savedFeedback = JSON.parse(
+            localStorage.getItem("nutriaiFeedback") || "[]"
+        );
+
+        savedFeedback.push(feedback);
+
+        localStorage.setItem(
+            "nutriaiFeedback",
+            JSON.stringify(savedFeedback)
+        );
+
+        document.getElementById("feedbackResult").textContent =
+            "Thank you! Your feedback has been submitted.";
+
+        document.getElementById("feedbackForm").reset();
+    }
+);
+
+var savedProfile = localStorage.getItem("nutriaiProfile");
+
+if (savedProfile) {
+    try {
+        generateMeals(JSON.parse(savedProfile));
+    } catch (error) {
+        console.log("Could not restore saved profile.");
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NutriAI - Personalized Nutrition Assistant</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f9f5;
+    color: #263238;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+h2 {
+    color: #16804a;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+    background: linear-gradient(135deg, #16804a, #0d5f36);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+header p {
+    margin: 0;
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+nav {
+    background: #0f6038;
+    text-align: center;
+    padding: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    padding: 10px 18px;
+    margin: 3px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: white;
+    color: #16804a;
+}
+
+
+/* =====================================================
+   PAGES
+===================================================== */
+
+section {
+    display: none;
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section.active {
+    display: block;
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin: 18px 0;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.07);
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    text-align: center;
+    padding: 45px 30px;
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 32px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 10px auto 25px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn {
+    background: #16804a;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #105c36;
+}
+
+.btn-secondary {
+    background: white;
+    color: #16804a;
+    border: 1px solid #16804a;
+}
+
+.btn-secondary:hover {
+    background: #16804a;
+    color: white;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.section-heading {
+    text-align: center;
+    margin: 45px 0 20px;
+}
+
+.section-heading p {
+    color: #607d6b;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.feature-box {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #dcefe2;
+    transition: 0.2s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.feature-icon {
+    font-size: 34px;
+}
+
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.step {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    margin: auto;
+    border-radius: 50%;
+    background: #16804a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   TESTIMONIALS
+===================================================== */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.testimonial {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border-left: 5px solid #16804a;
+}
+
+.testimonial-stars {
+    color: #e3a008;
+    font-size: 19px;
+}
+
+.testimonial small {
+    color: #607d6b;
+}
+
+
+/* =====================================================
+   TIPS
+===================================================== */
+
+.tip-box {
+    background: linear-gradient(135deg, #16804a, #0d5f36);
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+}
+
+.tip-box h2 {
+    color: white;
+}
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+.faq-item {
+    background: white;
+    margin: 10px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #dce9df;
+}
+
+.faq-question {
+    width: 100%;
+    border: none;
+    background: white;
+    padding: 18px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    color: #105c36;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 18px 18px;
+    line-height: 1.6;
+    color: #52645a;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-image {
+    width: 100%;
+    max-width: 550px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-wrapper {
+    margin: 20px 0 30px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e1ece4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #16804a;
+    transition: 0.3s;
+}
+
+
+/* =====================================================
+   PROFILE SECTIONS
+===================================================== */
+
+.profile-section {
+    background: #f8fcf9;
+    border: 1px solid #e1eee5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-section-title {
+    color: #16804a;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label.main-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #294d38;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cfded4;
+    border-radius: 9px;
+    background: white;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #16804a;
+    box-shadow: 0 0 0 3px rgba(22,128,74,0.10);
+}
+
+
+/* =====================================================
+   BMI PREVIEW
+===================================================== */
+
+.bmi-card {
+    display: none;
+    background: #edf8f1;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.bmi-value {
+    font-size: 23px;
+    color: #16804a;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   ALLERGIES
+===================================================== */
+
+.allergy-box {
+    background: white;
+    border: 2px solid #dcefe2;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.allergy-description {
+    color: #607d6b;
+}
+
+.allergy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.allergy-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: #f5faf6;
+    border: 1px solid #dce9df;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.allergy-option input {
+    width: auto;
+    margin: 0;
+}
+
+.allergy-option.selected {
+    background: #e1f4e7;
+    border-color: #16804a;
+}
+
+.custom-allergy-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.custom-allergy-area input {
+    margin: 0;
+}
+
+.selected-allergies {
+    margin-top: 18px;
+}
+
+.allergy-chip {
+    display: inline-flex;
+    background: #fff3e0;
+    color: #8a4b00;
+    border: 1px solid #ffd59a;
+    padding: 7px 11px;
+    border-radius: 20px;
+    margin: 4px;
+}
+
+.allergy-chip button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+.safe-chip {
+    background: #e7f6ec;
+    color: #166a3c;
+    border-color: #bce2c9;
+}
+
+
+/* =====================================================
+   BUDGET
+===================================================== */
+
+.budget-preview {
+    background: #edf8f1;
+    padding: 13px;
+    border-radius: 10px;
+    color: #105c36;
+}
+
+
+/* =====================================================
+   PROFILE PREVIEW
+===================================================== */
+
+.profile-preview {
+    display: none;
+    background: #edf8f1;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.preview-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.preview-chip {
+    background: white;
+    border: 1px solid #cde5d5;
+    border-radius: 20px;
+    padding: 7px 12px;
+}
+
+
+/* =====================================================
+   MEALS
+===================================================== */
+
+.meal {
+    background: linear-gradient(135deg, #f4fbf6, #e8f5e9);
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 14px;
+    border-left: 5px solid #16804a;
+}
+
+.meal-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.meal-category {
+    display: inline-block;
+    background: #16804a;
+    color: white;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.nutrition-item {
+    background: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.nutrition-item strong {
+    display: block;
+    color: #16804a;
+    font-size: 18px;
+}
+
+.small-btn {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+.like-btn {
+    background: #16804a;
+    color: white;
+}
+
+.dislike-btn {
+    background: #c0392b;
+    color: white;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary {
+    background: #f4fff7;
+    border: 1px solid #d7ecdd;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.summary-item {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 9px;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.loading {
+    text-align: center;
+    padding: 30px;
+    color: #607d6b;
+}
+
+.error {
+    color: #b00020;
+}
+
+.success {
+    color: #16804a;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #105c36;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width: 750px) {
+
+    .form-grid,
+    .steps,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-allergy-area {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<h1>🥗 NutriAI</h1>
+
+<p>
+Smart • Personalized • Budget-Friendly Nutrition
+</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<button onclick="showPage('home')">
+🏠 Home
+</button>
+
+<button onclick="showPage('profile')">
+👤 Profile
+</button>
+
+<button onclick="openMealPlan()">
+🍽 Meal Plan
+</button>
+
+<button onclick="showPage('feedback')">
+⭐ Feedback
+</button>
+
+<button onclick="showPage('faqPage')">
+❓ FAQ
+</button>
+
+</nav>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section id="home" class="active">
+
+
+<div class="card hero">
+
+
+<img
+    src="download.jpg"
+    alt="Healthy Indian food"
+    class="hero-image"
+>
+
+<h2>
+Healthy Eating Made Personal
+</h2>
+
+<p>
+NutriAI helps create meal recommendations according to
+your diet preference, nutrition goal, allergies and daily
+food budget.
+</p>
+
+<button
+    class="btn"
+    onclick="showPage('profile')"
+>
+Create My Nutrition Profile →
+</button>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="section-heading">
+
+<h2>Why NutriAI?</h2>
+
+<p>
+A smarter way to discover meals that match your lifestyle.
+</p>
+
+</div>
+
+
+<div class="feature-grid">
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+🎯
+</div>
+
+<h3>Goal-Based Meals</h3>
+
+<p>
+Meals are ranked according to your selected nutrition goal.
+</p>
+
+</div>
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+🛡️
+</div>
+
+<h3>Allergy Filtering</h3>
+
+<p>
+Meals matching selected allergens can be excluded.
+</p>
+
+</div>
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+💰
+</div>
+
+<h3>Budget Aware</h3>
+
+<p>
+NutriAI attempts to keep your complete meal plan within budget.
+</p>
+
+</div>
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+⭐
+</div>
+
+<h3>Adaptive Feedback</h3>
+
+<p>
+Disliked meals can be avoided when generating another plan.
+</p>
+
+</div>
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+📊
+</div>
+
+<h3>Nutrition Details</h3>
+
+<p>
+View calories, protein, carbohydrates and fat for recommended meals.
+</p>
+
+</div>
+
+
+<div class="feature-box">
+
+<div class="feature-icon">
+🥘
+</div>
+
+<h3>Indian Meals</h3>
+
+<p>
+Recommendations are generated using the project's structured meal dataset.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- HOW IT WORKS -->
+
+<div class="section-heading">
+
+<h2>How NutriAI Works</h2>
+
+<p>
+Four simple steps from profile to personalized meal plan.
+</p>
+
+</div>
+
+
+<div class="steps">
+
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<h3>Create Profile</h3>
+
+<p>
+Enter basic information and nutrition preferences.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<h3>Set Filters</h3>
+
+<p>
+Choose diet, allergies, nutrition goal and budget.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<h3>Get Recommendations</h3>
+
+<p>
+The backend filters and ranks suitable meals.
+</p>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+4
+</div>
+
+<h3>Give Feedback</h3>
+
+<p>
+Like or dislike meals to improve future recommendations.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- DEMO USER EXPERIENCES -->
+
+<div class="section-heading">
+
+<h2>Demo User Experiences</h2>
+
+<p>
+Examples showing how different users could use NutriAI.
+</p>
+
+</div>
+
+
+<div class="testimonial-grid">
+
+
+<div class="testimonial">
+
+<div class="testimonial-stars">
+★★★★★
+</div>
+
+<p>
+“I wanted vegetarian high-protein meals without exceeding
+my daily food budget. NutriAI made the options much easier
+to understand.”
+</p>
+
+<strong>
+Student User
+</strong>
+
+<br>
+
+<small>
+Demo scenario
+</small>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="testimonial-stars">
+★★★★★
+</div>
+
+<p>
+“The allergy filter made it simple to specify foods I wanted
+to avoid before generating my meal recommendations.”
+</p>
+
+<strong>
+Health-Conscious User
+</strong>
+
+<br>
+
+<small>
+Demo scenario
+</small>
+
+</div>
+
+
+<div class="testimonial">
+
+<div class="testimonial-stars">
+★★★★☆
+</div>
+
+<p>
+“I liked seeing calories, protein, carbs and cost together
+instead of checking every meal separately.”
+</p>
+
+<strong>
+Fitness User
+</strong>
+
+<br>
+
+<small>
+Demo scenario
+</small>
+
+</div>
+
+</div>
+
+
+<!-- TIP -->
+
+<div class="section-heading">
+
+<h2>Smart Nutrition Tip</h2>
+
+</div>
+
+
+<div class="tip-box">
+
+<h2>🌿 Small Choices Matter</h2>
+
+<p id="nutritionTip">
+
+A balanced meal combines suitable portions of protein,
+carbohydrates, fats and other nutrient-rich foods.
+
+</p>
+
+<button
+    class="btn btn-secondary"
+    onclick="changeTip()"
+>
+Show Another Tip
+</button>
+
+</div>
+
+
+<!-- FAQ PREVIEW -->
+
+<div class="section-heading">
+
+<h2>Frequently Asked Questions</h2>
+
+<p>
+Learn more about how the prototype works.
+</p>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+How are meals recommended?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+NutriAI sends your diet, goal, budget and allergy selections
+to the Flask backend. The recommendation logic filters and
+ranks meals from the project's dataset.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+Does NutriAI check allergies?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+The prototype compares the allergies selected by the user
+with allergen information available in the meal dataset and
+filters matching meals.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+Does feedback change recommendations?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+Yes. A meal sent to the backend as rejected can be skipped
+when another recommendation is generated while that feedback
+remains available to the backend.
+
+</div>
+
+</div>
+
+
+<br>
+
+<div style="text-align:center;">
+
+<button
+    class="btn"
+    onclick="showPage('faqPage')"
+>
+View All FAQs
+</button>
+
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     PROFILE
+===================================================== -->
+
+<section id="profile">
+
+
+<div class="card">
+
+
+<div class="profile-header">
+
+<!-- Replace with your image -->
+<img
+    src="images/profile-nutrition.jpg"
+    alt="Personalized nutrition"
+    class="profile-image"
+>
+
+<h2>
+👤 Build Your Nutrition Profile
+</h2>
+
+<p>
+Complete your profile to generate your personalized meal plan.
+</p>
+
+</div>
+
+
+<!-- PROFILE COMPLETION -->
+
+<div class="progress-wrapper">
+
+<div class="progress-top">
+
+<strong>
+Profile Completion
+</strong>
+
+<span id="completionText">
+0%
+</span>
+
+</div>
+
+<div class="progress-bar">
+
+<div
+    class="progress-fill"
+    id="progressFill"
+>
+</div>
+
+</div>
+
+</div>
+
+
+<form id="profileForm">
+
+
+<!-- PERSONAL INFORMATION -->
+
+<div class="profile-section">
+
+<div class="profile-section-title">
+👤 Personal Information
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label class="main-label">
+Full Name
+</label>
+
+<input
+    type="text"
+    id="name"
+    placeholder="Enter your name"
+    required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Age
+</label>
+
+<input
+    type="number"
+    id="age"
+    min="1"
+    max="120"
+    placeholder="Example: 20"
+    required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Gender
+</label>
+
+<select id="gender" required>
+
+<option value="">
+Select Gender
+</option>
+
+<option value="Male">
+Male
+</option>
+
+<option value="Female">
+Female
+</option>
+
+<option value="Other">
+Other
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Activity Level
+</label>
+
+<select id="activity" required>
+
+<option value="">
+Select Activity
+</option>
+
+<option value="Sedentary">
+Sedentary
+</option>
+
+<option value="Lightly Active">
+Lightly Active
+</option>
+
+<option value="Moderately Active">
+Moderately Active
+</option>
+
+<option value="Very Active">
+Very Active
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Height (cm)
+</label>
+
+<input
+    type="number"
+    id="height"
+    min="50"
+    max="250"
+    placeholder="Example: 165"
+    required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Weight (kg)
+</label>
+
+<input
+    type="number"
+    id="weight"
+    min="10"
+    max="300"
+    placeholder="Example: 60"
+    required
+>
+
+</div>
+
+</div>
+
+
+<!-- BMI DISPLAY -->
+
+<div
+    class="bmi-card"
+    id="bmiCard"
+>
+
+Your estimated BMI:
+
+<span
+    class="bmi-value"
+    id="bmiValue"
+>
+--
+</span>
+
+<br><br>
+
+<small>
+BMI is displayed only as a simple profile indicator in this prototype.
+It is not used to diagnose health conditions.
+</small>
+
+</div>
+
+</div>
+
+
+<!-- GOAL -->
+
+<div class="profile-section">
+
+<div class="profile-section-title">
+🎯 Nutrition Preferences
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label class="main-label">
+Fitness / Nutrition Goal
+</label>
+
+<select id="goal" required>
+
+<option value="">
+Select Goal
+</option>
+
+<option value="general health">
+🌿 Weight Loss / General Health
+</option>
+
+<option value="high protein">
+💪 Muscle Gain / High Protein
+</option>
+
+<option value="balanced nutrition">
+⚖️ Maintain Weight / Balanced Nutrition
+</option>
+
+<option value="energy">
+⚡ Higher Energy
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label class="main-label">
+Diet Preference
+</label>
+
+<select id="diet" required>
+
+<option value="">
+Select Diet
+</option>
+
+<option value="vegetarian">
+🥬 Vegetarian
+</option>
+
+<option value="non-vegetarian">
+🍗 Non-Vegetarian
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ALLERGIES -->
+
+<div class="profile-section">
+
+<div class="profile-section-title">
+🛡️ Food Allergy Filter
+</div>
+
+
+<div class="allergy-box">
+
+<p class="allergy-description">
+
+Select any allergens you want the recommendation engine
+to avoid.
+
+</p>
+
+
+<div class="allergy-grid">
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    id="noAllergies"
+    value="none"
+>
+
+<span>
+✅ No Known Allergies
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="peanut"
+>
+
+<span>
+🥜 Peanut
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="dairy"
+>
+
+<span>
+🥛 Dairy
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="egg"
+>
+
+<span>
+🥚 Egg
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="gluten"
+>
+
+<span>
+🌾 Gluten
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="seafood"
+>
+
+<span>
+🐟 Seafood
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="soy"
+>
+
+<span>
+🌱 Soy
+</span>
+
+</label>
+
+
+<label class="allergy-option">
+
+<input
+    type="checkbox"
+    class="allergy-checkbox"
+    value="tree nuts"
+>
+
+<span>
+🌰 Tree Nuts
+</span>
+
+</label>
+
+</div>
+
+
+<div class="custom-allergy-area">
+
+<input
+    type="text"
+    id="customAllergy"
+    placeholder="Other allergy e.g. sesame"
+>
+
+<button
+    type="button"
+    class="btn btn-secondary"
+    onclick="addCustomAllergy()"
+>
++ Add Allergy
+</button>
+
+</div>
+
+
+<div class="selected-allergies">
+
+<strong>
+Selected Allergy Filters
+</strong>
+
+<div id="selectedAllergyChips">
+
+<span class="allergy-chip safe-chip">
+None selected
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- BUDGET -->
+
+<div class="profile-section">
+
+<div class="profile-section-title">
+💰 Daily Food Budget
+</div>
+
+
+<label class="main-label">
+Maximum Daily Budget (₹)
+</label>
+
+<input
+    type="number"
+    id="budget"
+    min="1"
+    placeholder="Example: 300"
+    required
+>
+
+
+<div
+    class="budget-preview"
+    id="budgetPreview"
+>
+Enter your daily budget.
+</div>
+
+</div>
+
+
+<!-- PREVIEW -->
+
+<div
+    class="profile-preview"
+    id="profilePreview"
+>
+
+<strong>
+✨ Your Current Selection
+</strong>
+
+<br><br>
+
+<div
+    class="preview-chips"
+    id="previewChips"
+>
+</div>
+
+</div>
+
+
+<button
+    type="submit"
+    class="btn generate-btn"
+>
+✨ Generate My Personalized Meal Plan
+</button>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     RECOMMENDATIONS
+===================================================== -->
+
+<section id="recommendations">
+
+<h2>
+🍽 Your Personalized Meal Plan
+</h2>
+
+
+<div class="card">
+
+<p id="welcomeMessage">
+Please create your profile first.
+</p>
+
+<div id="mealResults">
+</div>
+
+</div>
+
+
+<button
+    class="btn"
+    onclick="generateFromSavedProfile()"
+>
+🔄 Refresh Plan
+</button>
+
+<button
+    class="btn btn-secondary"
+    onclick="showPage('profile')"
+>
+✏️ Edit Profile
+</button>
+
+<button
+    class="btn btn-secondary"
+    onclick="showPage('feedback')"
+>
+⭐ Give Feedback
+</button>
+
+</section>
+
+
+<!-- =====================================================
+     FEEDBACK
+===================================================== -->
+
+<section id="feedback">
+
+
+<div class="card">
+
+<h2>
+⭐ Tell Us About Your Meal
+</h2>
+
+<p>
+Your feedback helps the prototype adapt future recommendations.
+</p>
+
+
+<form id="feedbackForm">
+
+
+<label class="main-label">
+Select Meal
+</label>
+
+<select
+    id="mealName"
+    required
+>
+
+<option value="">
+Select Meal
+</option>
+
+</select>
+
+
+<br><br>
+
+
+<label class="main-label">
+Rating
+</label>
+
+<select
+    id="rating"
+    required
+>
+
+<option value="">
+Select Rating
+</option>
+
+<option value="5">
+⭐⭐⭐⭐⭐ Excellent
+</option>
+
+<option value="4">
+⭐⭐⭐⭐ Good
+</option>
+
+<option value="3">
+⭐⭐⭐ Average
+</option>
+
+<option value="2">
+⭐⭐ Poor
+</option>
+
+<option value="1">
+⭐ Very Poor
+</option>
+
+</select>
+
+
+<br><br>
+
+
+<label class="main-label">
+Comments
+</label>
+
+<textarea
+    id="comments"
+    rows="5"
+    placeholder="Tell us what you liked or disliked..."
+></textarea>
+
+
+<br><br>
+
+
+<button
+    type="submit"
+    class="btn"
+>
+Submit Feedback
+</button>
+
+
+</form>
+
+
+<p id="feedbackResult"></p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FAQ PAGE
+===================================================== -->
+
+<section id="faqPage">
+
+
+<div class="section-heading">
+
+<h2>❓ Frequently Asked Questions</h2>
+
+<p>
+Everything you need to know about the NutriAI prototype.
+</p>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+What is NutriAI?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+NutriAI is a student mini-project designed to generate
+personalized meal recommendations using structured food data,
+user preferences and recommendation rules.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+What information does NutriAI use?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+The current backend primarily uses diet preference, nutrition
+goal, daily budget and selected allergies when generating
+recommendations.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+How does allergy filtering work?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+Selected allergy values are sent to the Flask backend.
+The recommendation engine compares them with allergen
+information in the food dataset and removes matching meals.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+Does NutriAI consider my budget?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+Yes. The recommendation logic attempts to select breakfast,
+lunch and dinner while keeping their combined estimated cost
+within the daily budget.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+Why do you collect height and weight?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+The interface stores height and weight and displays a simple BMI
+preview. The current recommendation API does not yet use BMI for
+clinical nutrition calculations.
+
+</div>
+
+</div>
+
+
+<div class="faq-item">
+
+<button
+    class="faq-question"
+    onclick="toggleFAQ(this)"
+>
+Is this medical advice?
+<span>+</span>
+</button>
+
+<div class="faq-answer">
+
+No. NutriAI is an educational prototype and should not replace
+professional medical or dietary advice, especially for serious
+allergies or medical conditions.
+
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3 style="color:white;">
+🥗 NutriAI
+</h3>
+
+<p>
+Personalized Nutrition & Meal Recommendation Assistant
+</p>
+
+<p>
+Mini Project • CSE
+</p>
+
+</footer>
+
+
+
+<script>
+
+/* =====================================================
+   API
+===================================================== */
+
+const API_BASE =
+    "http://127.0.0.1:5000";
+
+let customAllergies = [];
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function showPage(pageId) {
+
+    document
+    .querySelectorAll("section")
+    .forEach(function(page) {
+
+        page.classList.remove("active");
+
+    });
+
+    const page =
+        document.getElementById(pageId);
+
+    if (page) {
+
+        page.classList.add("active");
+
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =====================================================
+   API FUNCTION
+===================================================== */
+
+async function sendToBackend(path, data) {
+
+    const response =
+        await fetch(
+            API_BASE + path,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:
+                    JSON.stringify(data)
+            }
+        );
+
+    let result;
+
+    try {
+
+        result =
+            await response.json();
+
+    } catch (error) {
+
+        throw new Error(
+            "Backend returned an invalid response."
+        );
+    }
+
+    if (!response.ok) {
+
+        throw new Error(
+            result.error ||
+            result.message ||
+            "Backend request failed."
+        );
+    }
+
+    return result;
+}
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+function toggleFAQ(button) {
+
+    const item =
+        button.parentElement;
+
+    item.classList.toggle(
+        "open"
+    );
+
+    const symbol =
+        button.querySelector("span");
+
+    symbol.textContent =
+        item.classList.contains("open")
+        ? "−"
+        : "+";
+}
+
+
+/* =====================================================
+   NUTRITION TIPS
+===================================================== */
+
+const nutritionTips = [
+
+    "Try to include a variety of foods instead of depending on only one source of nutrients.",
+
+    "Planning meals before shopping can make it easier to manage your food budget.",
+
+    "Protein can come from foods such as pulses, dairy, eggs, soy and other sources depending on your diet.",
+
+    "Hydration is an important part of everyday nutrition.",
+
+    "Reading ingredient and allergen information is important when managing food allergies."
+
+];
+
+let tipIndex = 0;
+
+function changeTip() {
+
+    tipIndex =
+        (tipIndex + 1) %
+        nutritionTips.length;
+
+    document
+    .getElementById(
+        "nutritionTip"
+    )
+    .textContent =
+        nutritionTips[tipIndex];
+}
+
+
+/* =====================================================
+   ALLERGIES
+===================================================== */
+
+function getSelectedAllergies() {
+
+    const noAllergies =
+        document.getElementById(
+            "noAllergies"
+        );
+
+    if (
+        noAllergies &&
+        noAllergies.checked
+    ) {
+
+        return [];
+    }
+
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".allergy-checkbox:checked"
+            )
+        )
+        .map(function(box) {
+
+            return box.value
+                .trim()
+                .toLowerCase();
+
+        });
+
+    customAllergies.forEach(
+        function(allergy) {
+
+            if (
+                !selected.includes(allergy)
+            ) {
+
+                selected.push(allergy);
+
+            }
+
+        }
+    );
+
+    return selected;
+}
+
+
+function updateAllergyDisplay() {
+
+    const selected =
+        getSelectedAllergies();
+
+    const area =
+        document.getElementById(
+            "selectedAllergyChips"
+        );
+
+    area.innerHTML = "";
+
+    document
+    .querySelectorAll(
+        ".allergy-option"
+    )
+    .forEach(function(label) {
+
+        const checkbox =
+            label.querySelector(
+                "input"
+            );
+
+        if (
+            checkbox &&
+            checkbox.checked
+        ) {
+
+            label.classList.add(
+                "selected"
+            );
+
+        } else {
+
+            label.classList.remove(
+                "selected"
+            );
+        }
+
+    });
+
+
+    const noAllergies =
+        document.getElementById(
+            "noAllergies"
+        );
+
+
+    if (
+        noAllergies.checked
+    ) {
+
+        area.innerHTML =
+            '<span class="allergy-chip safe-chip">' +
+            '✓ No known allergies' +
+            '</span>';
+
+        updateProfilePreview();
+        updateProgress();
+
+        return;
+    }
+
+
+    if (
+        selected.length === 0
+    ) {
+
+        area.innerHTML =
+            '<span class="allergy-chip safe-chip">' +
+            'None selected' +
+            '</span>';
+
+        updateProfilePreview();
+        updateProgress();
+
+        return;
+    }
+
+
+    selected.forEach(
+        function(allergy) {
+
+            const chip =
+                document.createElement(
+                    "span"
+                );
+
+            chip.className =
+                "allergy-chip";
+
+            chip.textContent =
+                "Avoid: " +
+                capitalize(allergy);
+
+
+            if (
+                customAllergies.includes(
+                    allergy
+                )
+            ) {
+
+                const remove =
+                    document.createElement(
+                        "button"
+                    );
+
+                remove.type =
+                    "button";
+
+                remove.textContent =
+                    "×";
+
+                remove.onclick =
+                    function() {
+
+                        customAllergies =
+                            customAllergies.filter(
+                                function(item) {
+
+                                    return item !== allergy;
+
+                                }
+                            );
+
+                        updateAllergyDisplay();
+
+                    };
+
+                chip.appendChild(
+                    remove
+                );
+
+            }
+
+            area.appendChild(
+                chip
+            );
+
+        }
+    );
+
+    updateProfilePreview();
+    updateProgress();
+}
+
+
+/* =====================================================
+   ALLERGY EVENTS
+===================================================== */
+
+document
+.getElementById(
+    "noAllergies"
+)
+.addEventListener(
+    "change",
+
+    function() {
+
+        if (this.checked) {
+
+            document
+            .querySelectorAll(
+                ".allergy-checkbox"
+            )
+            .forEach(
+                function(box) {
+
+                    box.checked = false;
+
+                }
+            );
+
+            customAllergies = [];
+        }
+
+        updateAllergyDisplay();
+
+    }
+);
+
+
+document
+.querySelectorAll(
+    ".allergy-checkbox"
+)
+.forEach(
+    function(box) {
+
+        box.addEventListener(
+            "change",
+
+            function() {
+
+                if (this.checked) {
+
+                    document
+                    .getElementById(
+                        "noAllergies"
+                    )
+                    .checked = false;
+
+                }
+
+                updateAllergyDisplay();
+
+            }
+        );
+
+    }
+);
+
+
+function addCustomAllergy() {
+
+    const input =
+        document.getElementById(
+            "customAllergy"
+        );
+
+    const value =
+        input.value
+        .trim()
+        .toLowerCase();
+
+    if (!value) {
+
+        return;
+    }
+
+    document
+    .getElementById(
+        "noAllergies"
+    )
+    .checked = false;
+
+    if (
+        !customAllergies.includes(
+            value
+        )
+    ) {
+
+        customAllergies.push(
+            value
+        );
+    }
+
+    input.value = "";
+
+    updateAllergyDisplay();
+}
+
+
+/* =====================================================
+   BMI
+===================================================== */
+
+function calculateBMI() {
+
+    const height =
+        Number(
+            document
+            .getElementById(
+                "height"
+            )
+            .value
+        );
+
+    const weight =
+        Number(
+            document
+            .getElementById(
+                "weight"
+            )
+            .value
+        );
+
+    const card =
+        document.getElementById(
+            "bmiCard"
+        );
+
+    if (
+        !height ||
+        !weight
+    ) {
+
+        card.style.display =
+            "none";
+
+        return;
+    }
+
+    const heightMeters =
+        height / 100;
+
+    const bmi =
+        weight /
+        (
+            heightMeters *
+            heightMeters
+        );
+
+    document
+    .getElementById(
+        "bmiValue"
+    )
+    .textContent =
+        bmi.toFixed(1);
+
+    card.style.display =
+        "block";
+}
+
+
+document
+.getElementById(
+    "height"
+)
+.addEventListener(
+    "input",
+    calculateBMI
+);
+
+
+document
+.getElementById(
+    "weight"
+)
+.addEventListener(
+    "input",
+    calculateBMI
+);
+
+
+/* =====================================================
+   PROFILE COMPLETION
+===================================================== */
+
+function updateProgress() {
+
+    const fields = [
+
+        "name",
+        "age",
+        "gender",
+        "height",
+        "weight",
+        "activity",
+        "goal",
+        "diet",
+        "budget"
+
+    ];
+
+    let completed = 0;
+
+    fields.forEach(
+        function(id) {
+
+            const element =
+                document.getElementById(id);
+
+            if (
+                element &&
+                element.value
+            ) {
+
+                completed++;
+
+            }
+
+        }
+    );
+
+    const percentage =
+        Math.round(
+            (
+                completed /
+                fields.length
+            ) *
+            100
+        );
+
+    document
+    .getElementById(
+        "progressFill"
+    )
+    .style.width =
+        percentage + "%";
+
+    document
+    .getElementById(
+        "completionText"
+    )
+    .textContent =
+        percentage + "%";
+}
+
+
+document
+.querySelectorAll(
+    "#profileForm input, #profileForm select"
+)
+.forEach(
+    function(element) {
+
+        element.addEventListener(
+            "input",
+            updateProgress
+        );
+
+        element.addEventListener(
+            "change",
+            updateProgress
+        );
+
+    }
+);
+
+
+/* =====================================================
+   BUDGET
+===================================================== */
+
+document
+.getElementById(
+    "budget"
+)
+.addEventListener(
+    "input",
+
+    function() {
+
+        const value =
+            Number(this.value);
+
+        const preview =
+            document.getElementById(
+                "budgetPreview"
+            );
+
+        if (
+            !value ||
+            value <= 0
+        ) {
+
+            preview.textContent =
+                "Enter your daily budget.";
+
+        } else {
+
+            preview.textContent =
+
+                "NutriAI will try to keep Breakfast + Lunch + Dinner within ₹" +
+
+                value +
+
+                ".";
+        }
+
+        updateProfilePreview();
+
+    }
+);
+
+
+/* =====================================================
+   PROFILE PREVIEW
+===================================================== */
+
+function updateProfilePreview() {
+
+    const diet =
+        document.getElementById(
+            "diet"
+        ).value;
+
+    const goal =
+        document.getElementById(
+            "goal"
+        ).value;
+
+    const budget =
+        document.getElementById(
+            "budget"
+        ).value;
+
+    const allergies =
+        getSelectedAllergies();
+
+    const preview =
+        document.getElementById(
+            "profilePreview"
+        );
+
+    const container =
+        document.getElementById(
+            "previewChips"
+        );
+
+    if (
+        !diet &&
+        !goal &&
+        !budget &&
+        allergies.length === 0
+    ) {
+
+        preview.style.display =
+            "none";
+
+        return;
+    }
+
+    preview.style.display =
+        "block";
+
+    container.innerHTML = "";
+
+    const values = [];
+
+    if (diet) {
+
+        values.push(
+            "🥗 " +
+            capitalize(diet)
+        );
+
+    }
+
+    if (goal) {
+
+        values.push(
+            "🎯 " +
+            capitalize(goal)
+        );
+
+    }
+
+    if (budget) {
+
+        values.push(
+            "💰 ₹" +
+            budget +
+            " daily"
+        );
+
+    }
+
+    if (
+        allergies.length > 0
+    ) {
+
+        values.push(
+            "🛡 Avoid " +
+            allergies.join(", ")
+        );
+
+    } else {
+
+        values.push(
+            "🛡 No allergy filters"
+        );
+
+    }
+
+    values.forEach(
+        function(value) {
+
+            const chip =
+                document.createElement(
+                    "span"
+                );
+
+            chip.className =
+                "preview-chip";
+
+            chip.textContent =
+                value;
+
+            container.appendChild(
+                chip
+            );
+
+        }
+    );
+}
+
+
+document
+.getElementById(
+    "diet"
+)
+.addEventListener(
+    "change",
+    updateProfilePreview
+);
+
+
+document
+.getElementById(
+    "goal"
+)
+.addEventListener(
+    "change",
+    updateProfilePreview
+);
+
+
+/* =====================================================
+   PROFILE SUBMISSION
+===================================================== */
+
+document
+.getElementById(
+    "profileForm"
+)
+.addEventListener(
+    "submit",
+
+    async function(event) {
+
+        event.preventDefault();
+
+        const profile = {
+
+            name:
+                document
+                .getElementById(
+                    "name"
+                )
+                .value
+                .trim(),
+
+            age:
+                Number(
+                    document
+                    .getElementById(
+                        "age"
+                    )
+                    .value
+                ),
+
+            gender:
+                document
+                .getElementById(
+                    "gender"
+                )
+                .value,
+
+            height:
+                Number(
+                    document
+                    .getElementById(
+                        "height"
+                    )
+                    .value
+                ),
+
+            weight:
+                Number(
+                    document
+                    .getElementById(
+                        "weight"
+                    )
+                    .value
+                ),
+
+            activity:
+                document
+                .getElementById(
+                    "activity"
+                )
+                .value,
+
+            goal:
+                document
+                .getElementById(
+                    "goal"
+                )
+                .value,
+
+            diet:
+                document
+                .getElementById(
+                    "diet"
+                )
+                .value,
+
+            budget:
+                Number(
+                    document
+                    .getElementById(
+                        "budget"
+                    )
+                    .value
+                ),
+
+            allergies:
+                getSelectedAllergies()
+
+        };
+
+
+        localStorage.setItem(
+            "nutriaiProfile",
+            JSON.stringify(
+                profile
+            )
+        );
+
+        await generateMeals(
+            profile
+        );
+
+    }
+);
+
+
+/* =====================================================
+   GENERATE MEALS
+===================================================== */
+
+async function generateMeals(profile) {
+
+    showPage(
+        "recommendations"
+    );
+
+    const result =
+        document.getElementById(
+            "mealResults"
+        );
+
+    const welcome =
+        document.getElementById(
+            "welcomeMessage"
+        );
+
+    welcome.textContent =
+
+        "Hello " +
+        profile.name +
+        "! NutriAI is preparing your meal plan.";
+
+    result.innerHTML =
+
+        '<div class="loading">' +
+
+        '🥗 Checking diet preference...<br><br>' +
+
+        '🛡 Filtering allergens...<br><br>' +
+
+        '🎯 Matching your goal...<br><br>' +
+
+        '💰 Checking your budget...' +
+
+        '</div>';
+
+
+    const backendProfile = {
+
+        diet:
+            profile.diet,
+
+        goal:
+            profile.goal,
+
+        budget:
+            profile.budget,
+
+        allergies:
+            profile.allergies
+
+    };
+
+
+    try {
+
+        const response =
+            await sendToBackend(
+                "/recommendations",
+                backendProfile
+            );
+
+        welcome.textContent =
+
+            "Hello " +
+            profile.name +
+            "! Here is your personalized meal plan.";
+
+        displayMealPlan(
+            response,
+            profile
+        );
+
+    } catch (error) {
+
+        result.innerHTML =
+
+            '<div class="error">' +
+
+            '<h3>Unable to generate meal plan</h3>' +
+
+            '<p>Make sure Flask is running at ' +
+
+            escapeHTML(API_BASE) +
+
+            '.</p>' +
+
+            '<p>' +
+
+            escapeHTML(
+                error.message
+            ) +
+
+            '</p>' +
+
+            '</div>';
+
+    }
+}
+
+
+/* =====================================================
+   DISPLAY MEAL PLAN
+===================================================== */
+
+function displayMealPlan(
+    response,
+    profile
+) {
+
+    const result =
+        document.getElementById(
+            "mealResults"
+        );
+
+    result.innerHTML = "";
+
+    const meals =
+        response.recommended_meals || [];
+
+
+    const filters =
+        document.createElement(
+            "div"
+        );
+
+    filters.className =
+        "summary";
+
+    filters.innerHTML =
+
+        "<strong>🛡 Active Filters</strong><br><br>" +
+
+        "Diet: " +
+
+        escapeHTML(
+            capitalize(
+                profile.diet
+            )
+        ) +
+
+        "<br>" +
+
+        "Goal: " +
+
+        escapeHTML(
+            capitalize(
+                profile.goal
+            )
+        ) +
+
+        "<br>" +
+
+        "Allergies: " +
+
+        escapeHTML(
+            profile.allergies.length
+            ? profile.allergies
+                .map(capitalize)
+                .join(", ")
+            : "None"
+        );
+
+    result.appendChild(
+        filters
+    );
+
+
+    if (
+        meals.length === 0
+    ) {
+
+        const empty =
+            document.createElement(
+                "div"
+            );
+
+        empty.className =
+            "meal";
+
+        empty.innerHTML =
+
+            "<h3>No suitable meals found</h3>" +
+
+            "<p>Try changing the allergy filters, diet or daily budget.</p>";
+
+        result.appendChild(
+            empty
+        );
+
+        updateFeedbackMeals([]);
+
+        return;
+    }
+
+
+    meals.forEach(
+        function(meal) {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "meal";
+
+
+            /* MEAL IMAGE */
+
+            const mealImage =
+                document.createElement(
+                    "img"
+                );
+
+            const category =
+                String(
+                    meal.category || ""
+                )
+                .toLowerCase();
+
+
+            if (
+                category ===
+                "breakfast"
+            ) {
+
+                mealImage.src =
+                    "images/breakfast.jpg";
+
+            } else if (
+                category ===
+                "lunch"
+            ) {
+
+                mealImage.src =
+                    "images/lunch.jpg";
+
+            } else if (
+                category ===
+                "dinner"
+            ) {
+
+                mealImage.src =
+                    "images/dinner.jpg";
+
+            } else {
+
+                mealImage.src =
+                    "images/healthy-food.jpg";
+
+            }
+
+            mealImage.className =
+                "meal-image";
+
+            mealImage.alt =
+                meal.meal;
+
+
+            const categoryLabel =
+                document.createElement(
+                    "span"
+                );
+
+            categoryLabel.className =
+                "meal-category";
+
+            categoryLabel.textContent =
+                capitalize(
+                    meal.category
+                );
+
+
+            const title =
+                document.createElement(
+                    "h3"
+                );
+
+            title.textContent =
+                meal.meal;
+
+
+            const nutrition =
+                document.createElement(
+                    "div"
+                );
+
+            nutrition.className =
+                "nutrition-grid";
+
+            nutrition.innerHTML =
+
+                '<div class="nutrition-item">' +
+
+                '<strong>' +
+                Number(
+                    meal.calories || 0
+                ) +
+                '</strong>kcal</div>' +
+
+
+                '<div class="nutrition-item">' +
+
+                '<strong>' +
+                Number(
+                    meal.protein || 0
+                ) +
+                'g</strong>Protein</div>' +
+
+
+                '<div class="nutrition-item">' +
+
+                '<strong>' +
+                Number(
+                    meal.carbs || 0
+                ) +
+                'g</strong>Carbs</div>' +
+
+
+                '<div class="nutrition-item">' +
+
+                '<strong>' +
+                Number(
+                    meal.fat || 0
+                ) +
+                'g</strong>Fat</div>';
+
+
+            const details =
+                document.createElement(
+                    "div"
+                );
+
+            details.innerHTML =
+
+                "<p>🍽 <strong>Serving:</strong> " +
+
+                escapeHTML(
+                    meal.serving ||
+                    "Not specified"
+                ) +
+
+                "</p>" +
+
+                "<p>🥕 <strong>Ingredients:</strong> " +
+
+                escapeHTML(
+                    meal.ingredients ||
+                    "Not provided"
+                ) +
+
+                "</p>" +
+
+                "<p>💰 <strong>Estimated Cost:</strong> ₹" +
+
+                Number(
+                    meal.price || 0
+                ).toFixed(0) +
+
+                "</p>";
+
+
+            const actions =
+                document.createElement(
+                    "div"
+                );
+
+
+            const like =
+                document.createElement(
+                    "button"
+                );
+
+            like.type =
+                "button";
+
+            like.className =
+                "small-btn like-btn";
+
+            like.textContent =
+                "👍 Like";
+
+            like.onclick =
+                function() {
+
+                    quickFeedback(
+                        meal.meal,
+                        "accepted"
+                    );
+
+                };
+
+
+            const dislike =
+                document.createElement(
+                    "button"
+                );
+
+            dislike.type =
+                "button";
+
+            dislike.className =
+                "small-btn dislike-btn";
+
+            dislike.textContent =
+                "👎 Dislike";
+
+            dislike.onclick =
+                function() {
+
+                    quickFeedback(
+                        meal.meal,
+                        "rejected"
+                    );
+
+                };
+
+
+            actions.appendChild(
+                like
+            );
+
+            actions.appendChild(
+                dislike
+            );
+
+
+            card.appendChild(
+                mealImage
+            );
+
+            card.appendChild(
+                categoryLabel
+            );
+
+            card.appendChild(
+                title
+            );
+
+            card.appendChild(
+                nutrition
+            );
+
+            card.appendChild(
+                details
+            );
+
+            card.appendChild(
+                actions
+            );
+
+            result.appendChild(
+                card
+            );
+
+        }
+    );
+
+
+    const summary =
+        document.createElement(
+            "div"
+        );
+
+    summary.className =
+        "summary";
+
+    summary.innerHTML =
+
+        "<h3>📊 Daily Plan Summary</h3>" +
+
+        '<div class="summary-grid">' +
+
+        '<div class="summary-item">' +
+
+        '<strong>Total Cost</strong><br><br>₹' +
+
+        Number(
+            response.total_cost || 0
+        ).toFixed(0) +
+
+        '</div>' +
+
+        '<div class="summary-item">' +
+
+        '<strong>Remaining Budget</strong><br><br>₹' +
+
+        Number(
+            response.remaining_budget || 0
+        ).toFixed(0) +
+
+        '</div>' +
+
+        '<div class="summary-item">' +
+
+        '<strong>Plan Status</strong><br><br>' +
+
+        escapeHTML(
+            capitalize(
+                response.plan_status ||
+                "unknown"
+            )
+        ) +
+
+        '</div>' +
+
+        '</div>';
+
+    result.appendChild(
+        summary
+    );
+
+    updateFeedbackMeals(
+        meals
+    );
+}
+
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+function updateFeedbackMeals(meals) {
+
+    const select =
+        document.getElementById(
+            "mealName"
+        );
+
+    select.innerHTML =
+        '<option value="">Select Meal</option>';
+
+    meals.forEach(
+        function(meal) {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                meal.meal;
+
+            option.textContent =
+                meal.meal;
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+    localStorage.setItem(
+        "nutriaiLastMeals",
+
+        JSON.stringify(
+            meals.map(
+                function(meal) {
+
+                    return meal.meal;
+
+                }
+            )
+        )
+    );
+}
+
+
+async function quickFeedback(
+    mealName,
+    feedbackType
+) {
+
+    try {
+
+        await sendToBackend(
+            "/feedback",
+            {
+                meal:
+                    mealName,
+
+                feedback:
+                    feedbackType
+            }
+        );
+
+        if (
+            feedbackType ===
+            "accepted"
+        ) {
+
+            alert(
+                "👍 Meal liked! Feedback recorded."
+            );
+
+        } else {
+
+            alert(
+                "👎 Meal disliked. It will be avoided in the next recommendation."
+            );
+
+        }
+
+    } catch (error) {
+
+        alert(
+            "Could not send feedback: " +
+            error.message
+        );
+
+    }
+}
+
+
+/* =====================================================
+   FULL FEEDBACK FORM
+===================================================== */
+
+document
+.getElementById(
+    "feedbackForm"
+)
+.addEventListener(
+    "submit",
+
+    async function(event) {
+
+        event.preventDefault();
+
+        const meal =
+            document
+            .getElementById(
+                "mealName"
+            )
+            .value;
+
+        const rating =
+            Number(
+                document
+                .getElementById(
+                    "rating"
+                )
+                .value
+            );
+
+        const comments =
+            document
+            .getElementById(
+                "comments"
+            )
+            .value
+            .trim();
+
+        const feedbackType =
+            rating >= 4
+            ? "accepted"
+            : "rejected";
+
+        try {
+
+            await sendToBackend(
+                "/feedback",
+                {
+                    meal:
+                        meal,
+
+                    feedback:
+                        feedbackType
+                }
+            );
+
+
+            const history =
+                JSON.parse(
+                    localStorage.getItem(
+                        "nutriaiFeedback"
+                    ) || "[]"
+                );
+
+
+            history.push({
+
+                meal:
+                    meal,
+
+                rating:
+                    rating,
+
+                comments:
+                    comments,
+
+                feedback:
+                    feedbackType,
+
+                time:
+                    Date.now()
+
+            });
+
+
+            localStorage.setItem(
+                "nutriaiFeedback",
+                JSON.stringify(
+                    history
+                )
+            );
+
+
+            const message =
+                document.getElementById(
+                    "feedbackResult"
+                );
+
+            message.className =
+                "success";
+
+            message.textContent =
+                "✓ Thank you! Your feedback was submitted.";
+
+            document
+            .getElementById(
+                "feedbackForm"
+            )
+            .reset();
+
+
+        } catch (error) {
+
+            document
+            .getElementById(
+                "feedbackResult"
+            )
+            .textContent =
+
+                "Could not submit feedback: " +
+                error.message;
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   MEAL PLAN NAVIGATION
+===================================================== */
+
+function openMealPlan() {
+
+    const saved =
+        localStorage.getItem(
+            "nutriaiProfile"
+        );
+
+    if (!saved) {
+
+        showPage(
+            "profile"
+        );
+
+        alert(
+            "Please create your profile first."
+        );
+
+        return;
+    }
+
+    generateFromSavedProfile();
+}
+
+
+async function generateFromSavedProfile() {
+
+    const saved =
+        localStorage.getItem(
+            "nutriaiProfile"
+        );
+
+    if (!saved) {
+
+        showPage(
+            "profile"
+        );
+
+        return;
+    }
+
+    const profile =
+        JSON.parse(saved);
+
+    await generateMeals(
+        profile
+    );
+}
+
+
+/* =====================================================
+   RESTORE PROFILE
+===================================================== */
+
+function restoreProfile() {
+
+    const saved =
+        localStorage.getItem(
+            "nutriaiProfile"
+        );
+
+    if (!saved) {
+
+        return;
+    }
+
+    try {
+
+        const profile =
+            JSON.parse(saved);
+
+        const fields = [
+
+            "name",
+            "age",
+            "gender",
+            "height",
+            "weight",
+            "activity",
+            "goal",
+            "diet",
+            "budget"
+
+        ];
+
+        fields.forEach(
+            function(field) {
+
+                const element =
+                    document.getElementById(
+                        field
+                    );
+
+                if (
+                    element &&
+                    profile[field] !== undefined
+                ) {
+
+                    element.value =
+                        profile[field];
+
+                }
+
+            }
+        );
+
+
+        const allergies =
+            profile.allergies || [];
+
+
+        const standardValues =
+            Array.from(
+                document.querySelectorAll(
+                    ".allergy-checkbox"
+                )
+            )
+            .map(
+                function(box) {
+
+                    return box.value;
+
+                }
+            );
+
+
+        document
+        .querySelectorAll(
+            ".allergy-checkbox"
+        )
+        .forEach(
+            function(box) {
+
+                box.checked =
+                    allergies.includes(
+                        box.value
+                    );
+
+            }
+        );
+
+
+        customAllergies =
+            allergies.filter(
+                function(allergy) {
+
+                    return !standardValues.includes(
+                        allergy
+                    );
+
+                }
+            );
+
+
+        if (
+            allergies.length === 0
+        ) {
+
+            document
+            .getElementById(
+                "noAllergies"
+            )
+            .checked = true;
+
+        }
+
+
+        updateAllergyDisplay();
+
+        calculateBMI();
+
+        updateProgress();
+
+        updateProfilePreview();
+
+
+        document
+        .getElementById(
+            "budget"
+        )
+        .dispatchEvent(
+            new Event("input")
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Could not restore profile."
+        );
+
+    }
+}
+
+
+/* =====================================================
+   RESTORE FEEDBACK MEALS
+===================================================== */
+
+function restoreFeedbackMeals() {
+
+    let meals = [];
+
+    try {
+
+        meals =
+            JSON.parse(
+                localStorage.getItem(
+                    "nutriaiLastMeals"
+                ) || "[]"
+            );
+
+    } catch (error) {
+
+        meals = [];
+
+    }
+
+    const select =
+        document.getElementById(
+            "mealName"
+        );
+
+    meals.forEach(
+        function(mealName) {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                mealName;
+
+            option.textContent =
+                mealName;
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+}
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function capitalize(text) {
+
+    if (!text) {
+
+        return "";
+
+    }
+
+    return String(text)
+
+        .split(" ")
+
+        .map(
+            function(word) {
+
+                return (
+                    word.charAt(0)
+                    .toUpperCase() +
+
+                    word.slice(1)
+                );
+
+            }
+        )
+
+        .join(" ");
+}
+
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+restoreProfile();
+
+restoreFeedbackMeals();
+
+updateAllergyDisplay();
+
+updateProgress();
+
+</script>
+
+
+</body>
+
+</html>
